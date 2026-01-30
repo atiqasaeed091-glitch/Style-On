@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style On - Project Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #6D214F;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #6D214F;
+            padding-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            color: #6D214F;
+            font-size: 2em;
+            margin-top: 60px;
+            margin-bottom: 20px;
+            border-left: 5px solid #6D214F;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #8B3A62;
+            font-size: 1.5em;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .diagram-container {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+        
+        .mermaid {
+            text-align: center;
+        }
+        
+        .description {
+            background: #f0f0f0;
+            border-left: 4px solid #6D214F;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .description h4 {
+            color: #6D214F;
+            margin-bottom: 10px;
+        }
+        
+        .description ul {
+            margin-left: 20px;
+        }
+        
+        .description li {
+            margin: 5px 0;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .page-break {
+                page-break-after: always;
+            }
+        }
+        
+        .toc {
+            background: #f9f9f9;
+            border: 2px solid #6D214F;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .toc h3 {
+            color: #6D214F;
+            margin-top: 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .toc li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .toc li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #6D214F;
+        }
+        
+        .toc a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .toc a:hover {
+            color: #6D214F;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Style On - Project Diagrams</h1>
+        <p class="subtitle">Comprehensive Technical Documentation | Generated: November 27, 2024</p>
+        
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#erd">1. Entity Relationship Diagram (ERD)</a></li>
+                <li><a href="#class">2. Class Diagram</a></li>
+                <li><a href="#sequences">3. Sequence Diagrams</a>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><a href="#seq-booking">3.1 Customer Booking Flow</a></li>
+                        <li><a href="#seq-chat">3.2 Real-time Chat Flow</a></li>
+                        <li><a href="#seq-dashboard">3.3 Salon Owner Dashboard Load</a></li>
+                        <li><a href="#seq-notification">3.4 Notification Flow</a></li>
+                        <li><a href="#seq-auth">3.5 Authentication Flow</a></li>
+                    </ul>
+                </li>
+                <li><a href="#component">4. Component Architecture Diagram</a></li>
+                <li><a href="#deployment">5. Deployment Architecture</a></li>
+            </ul>
+        </div>
+
+        <!-- ERD -->
+        <div class="page-break"></div>
+        <h2 id="erd">1. Entity Relationship Diagram (ERD)</h2>
+        <div class="description">
+            <h4>Database Schema Overview</h4>
+            <ul>
+                <li><strong>11 Tables:</strong> Users, Salons, Services, Service Packages, Bookings, Conversations, Messages, Reviews, and more</li>
+                <li><strong>Relationships:</strong> One-to-many and many-to-many relationships between entities</li>
+                <li><strong>Constraints:</strong> Primary keys, foreign keys, and unique constraints</li>
+                <li><strong>Data Types:</strong> UUID, text, numeric, boolean, timestamp</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+erDiagram
+    USERS ||--o{ SALONS : "owns"
+    USERS ||--o{ BOOKINGS : "creates as customer"
+    USERS ||--o{ BOOKINGS : "receives as salon owner"
+    USERS ||--o{ CONVERSATIONS : "participates"
+    USERS ||--o{ MESSAGES : "sends"
+    USERS ||--o{ REVIEWS : "writes"
+    
+    SALONS ||--o{ SERVICES : "offers"
+    SALONS ||--o{ SERVICE_PACKAGES : "offers"
+    SALONS ||--o{ SALON_WORKING_HOURS : "has"
+    SALONS ||--o{ BOOKINGS : "receives"
+    SALONS ||--o{ CONVERSATIONS : "participates"
+    SALONS ||--o{ REVIEWS : "receives"
+    
+    BOOKINGS ||--o{ BOOKING_SERVICES : "contains"
+    BOOKINGS ||--o| REVIEWS : "can have"
+    
+    SERVICES ||--o{ BOOKING_SERVICES : "included in"
+    SERVICES ||--o{ PACKAGE_SERVICES : "part of"
+    
+    SERVICE_PACKAGES ||--o{ PACKAGE_SERVICES : "contains"
+    
+    CONVERSATIONS ||--o{ MESSAGES : "contains"
+    
+    USERS {
+        uuid id PK
+        text name
+        text email UK
+        text phone_number
+        text profile_image_url
+        text user_role
+        boolean is_salon_owner
+        text fcm_token
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    SALONS {
+        uuid id PK
+        uuid owner_id FK
+        text name
+        text description
+        text salon_image_url
+        text address
+        numeric latitude
+        numeric longitude
+        text phone_number
+        numeric average_rating
+        integer total_reviews
+        boolean is_active
+        boolean is_verified
+        boolean offers_home_service
+        integer home_service_radius_km
+        text tagline
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    SERVICES {
+        uuid id PK
+        uuid salon_id FK
+        text name
+        integer price
+        integer duration_minutes
+        boolean is_available
+        text image_url
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    SERVICE_PACKAGES {
+        uuid id PK
+        uuid salon_id FK
+        text name
+        text description
+        integer price
+        integer discount_percentage
+        boolean is_available
+        integer duration_minutes
+        text image_url
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    PACKAGE_SERVICES {
+        uuid package_id PK
+        uuid service_id PK
+    }
+    
+    SALON_WORKING_HOURS {
+        uuid id PK
+        uuid salon_id FK
+        integer day_of_week
+        boolean is_open
+        time opening_time
+        time closing_time
+        timestamp created_at
+    }
+    
+    BOOKINGS {
+        uuid id PK
+        uuid customer_id FK
+        uuid salon_id FK
+        date booking_date
+        time booking_time
+        text service_type
+        text customer_address
+        numeric customer_latitude
+        numeric customer_longitude
+        numeric distance_km
+        integer subtotal
+        integer tax_percentage
+        integer tax_amount
+        integer total_amount
+        text payment_method
+        text payment_status
+        text status
+        text cancellation_reason
+        uuid cancelled_by FK
+        timestamp created_at
+        timestamp updated_at
+        timestamp completed_at
+        timestamp cancelled_at
+    }
+    
+    BOOKING_SERVICES {
+        uuid id PK
+        uuid booking_id FK
+        uuid service_id FK
+        text service_name
+        integer price
+        integer quantity
+        timestamp created_at
+    }
+    
+    CONVERSATIONS {
+        uuid id PK
+        uuid customer_id FK
+        uuid salon_id FK
+        text last_message
+        timestamp last_message_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    MESSAGES {
+        uuid id PK
+        uuid conversation_id FK
+        uuid sender_id FK
+        text message_text
+        boolean is_read
+        timestamp created_at
+    }
+    
+    REVIEWS {
+        uuid id PK
+        uuid salon_id FK
+        uuid customer_id FK
+        uuid booking_id FK
+        integer rating
+        text comment
+        text reply
+        timestamp reply_at
+        timestamp created_at
+        timestamp updated_at
+    }
+            </div>
+        </div>
+
+        <!-- Class Diagram -->
+        <div class="page-break"></div>
+        <h2 id="class">2. Class Diagram</h2>
+        <div class="description">
+            <h4>Application Class Structure</h4>
+            <ul>
+                <li><strong>Models:</strong> Data models representing database entities</li>
+                <li><strong>Services:</strong> Business logic and API communication layer</li>
+                <li><strong>Controllers:</strong> State management with GetX</li>
+                <li><strong>Relationships:</strong> Dependencies and associations between classes</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+classDiagram
+    class UserModel {
+        +String id
+        +String name
+        +String email
+        +String phoneNumber
+        +String profileImageUrl
+        +String userRole
+        +bool isSalonOwner
+        +DateTime createdAt
+        +fromJson() UserModel
+        +toJson() Map
+    }
+    
+    class SalonModel {
+        +String id
+        +String ownerId
+        +String name
+        +String address
+        +double latitude
+        +double longitude
+        +double averageRating
+        +int totalReviews
+        +bool offersHomeService
+        +fromJson() SalonModel
+        +toJson() Map
+    }
+    
+    class BookingModel {
+        +String id
+        +String customerId
+        +String salonId
+        +DateTime bookingDate
+        +String serviceType
+        +int totalAmount
+        +String status
+        +List services
+        +fromJson() BookingModel
+        +toJson() Map
+    }
+    
+    class ServiceModel {
+        +String id
+        +String salonId
+        +String name
+        +int price
+        +int durationMinutes
+        +fromJson() ServiceModel
+        +toJson() Map
+    }
+    
+    class ChatConversation {
+        +String id
+        +String customerId
+        +String salonId
+        +String lastMessage
+        +int unreadCount
+        +fromJson() ChatConversation
+        +toJson() Map
+    }
+    
+    class ChatMessage {
+        +String id
+        +String conversationId
+        +String senderId
+        +String messageText
+        +bool isRead
+        +fromJson() ChatMessage
+        +toJson() Map
+    }
+    
+    class AuthService {
+        +signUp() Future
+        +signIn() Future
+        +signOut() Future
+        +getCurrentUser() User
+        +resetPassword() Future
+    }
+    
+    class UserService {
+        +getCurrentUserId() Future
+        +getUserProfile() Future
+        +updateUserProfile() Future
+        +updateProfileImage() Future
+        +updateFCMToken() Future
+    }
+    
+    class SalonService {
+        +createSalon() Future
+        +getSalonById() Future
+        +updateSalon() Future
+        +getNearbySalons() Future
+        +uploadSalonImage() Future
+    }
+    
+    class BookingService {
+        +createBooking() Future
+        +getCustomerBookings() Future
+        +getSalonBookings() Future
+        +updateBookingStatus() Future
+        +cancelBooking() Future
+    }
+    
+    class ChatService {
+        +createOrGetConversation() Future
+        +sendMessage() Future
+        +getMessages() Future
+        +markMessagesAsRead() Future
+        +subscribeToMessages() Channel
+    }
+    
+    class FCMService {
+        +initialize() Future
+        +requestPermission() Future
+        +getToken() Future
+        +saveTokenToDatabase() Future
+    }
+    
+    class HomeController {
+        +userLocation RxString
+        +nearbySalons RxList
+        +loadNearbySalons() Future
+    }
+    
+    class CartProvider {
+        +items List
+        +totalPrice double
+        +addItem() void
+        +removeItem() void
+        +clearCart() void
+    }
+    
+    UserModel "1" --> "0..*" SalonModel : owns
+    UserModel "1" --> "0..*" BookingModel : creates
+    SalonModel "1" --> "0..*" ServiceModel : offers
+    SalonModel "1" --> "0..*" BookingModel : receives
+    BookingModel "1" --> "0..*" ServiceModel : includes
+    ChatConversation "1" --> "0..*" ChatMessage : contains
+    
+    AuthService ..> UserModel : uses
+    UserService ..> UserModel : manages
+    SalonService ..> SalonModel : manages
+    BookingService ..> BookingModel : manages
+    ChatService ..> ChatConversation : manages
+    
+    HomeController ..> SalonService : uses
+    CartProvider ..> ServiceModel : uses
+            </div>
+        </div>
+
+        <!-- Sequence Diagrams -->
+        <div class="page-break"></div>
+        <h2 id="sequences">3. Sequence Diagrams</h2>
+
+        <h3 id="seq-booking">3.1 Customer Booking Flow</h3>
+        <div class="description">
+            <h4>Complete Booking Process</h4>
+            <ul>
+                <li>Customer selects salon and services</li>
+                <li>System checks available time slots</li>
+                <li>Customer confirms booking details</li>
+                <li>Booking created in database</li>
+                <li>Salon owner receives push notification</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+sequenceDiagram
+    actor Customer
+    participant UI as Booking Screen
+    participant Service as Booking Service
+    participant DB as Supabase DB
+    participant FCM as FCM Service
+    participant Owner as Salon Owner
+    
+    Customer->>UI: Select salon & services
+    UI->>UI: Add to cart
+    Customer->>UI: Proceed to checkout
+    UI->>Service: getBookedTimeSlots(salonId, date)
+    Service->>DB: Query bookings table
+    DB-->>Service: Return booked slots
+    Service-->>UI: Display available times
+    
+    Customer->>UI: Select time & confirm
+    UI->>Service: createBooking(bookingData)
+    Service->>DB: INSERT into bookings
+    Service->>DB: INSERT into booking_services
+    DB-->>Service: Booking created
+    
+    Note over DB,FCM: Webhook Triggered
+    DB->>FCM: Trigger Edge Function
+    FCM->>Owner: Send push notification
+    
+    Service-->>UI: Success
+    UI->>Customer: Show success screen
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+        <h3 id="seq-chat">3.2 Real-time Chat Flow</h3>
+        <div class="description">
+            <h4>Messaging with Real-time Updates</h4>
+            <ul>
+                <li>Real-time message delivery using Supabase Realtime</li>
+                <li>Read receipts with double-tick system</li>
+                <li>Push notifications for offline users</li>
+                <li>Automatic message status updates</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+sequenceDiagram
+    actor User1 as Customer
+    actor User2 as Salon Owner
+    participant UI1 as Customer Chat
+    participant UI2 as Owner Chat
+    participant Service as Chat Service
+    participant DB as Supabase DB
+    participant RT as Realtime Channel
+    participant FCM as FCM Service
+    
+    User1->>UI1: Open chat
+    UI1->>Service: createOrGetConversation()
+    Service->>DB: Query/Create conversation
+    DB-->>Service: Conversation ID
+    
+    UI1->>Service: subscribeToMessages()
+    Service->>RT: Subscribe to channel
+    RT-->>UI1: Connected
+    
+    User1->>UI1: Send message
+    UI1->>Service: sendMessage()
+    Service->>DB: INSERT into messages
+    
+    Note over DB,RT: Realtime Broadcast
+    DB->>RT: Broadcast new message
+    RT->>UI1: Message received (own)
+    RT->>UI2: Message received (if online)
+    
+    alt Owner is offline
+        DB->>FCM: Trigger notification
+        FCM->>User2: Push notification
+    end
+    
+    User2->>UI2: View message
+    UI2->>Service: markMessagesAsRead()
+    Service->>DB: UPDATE is_read=true
+    Service->>RT: Broadcast read status
+    RT->>UI1: Update double tick
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+        <h3 id="seq-dashboard">3.3 Salon Owner Dashboard Load</h3>
+        <div class="description">
+            <h4>Parallel Data Loading</h4>
+            <ul>
+                <li>GPS location detection and reverse geocoding</li>
+                <li>Salon information retrieval</li>
+                <li>Today's booking statistics calculation</li>
+                <li>Notification count loading from cache</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+sequenceDiagram
+    actor Owner as Salon Owner
+    participant UI as Dashboard
+    participant BookingService
+    participant SalonService
+    participant NotifService
+    participant DB as Supabase DB
+    participant GPS
+    
+    Owner->>UI: Open dashboard
+    
+    par Load Location
+        UI->>GPS: Request location
+        GPS-->>UI: Coordinates
+        UI->>GPS: Reverse geocode
+        GPS-->>UI: City name
+    and Load Salon
+        UI->>SalonService: getSalonByOwnerId()
+        SalonService->>DB: Query salons
+        DB-->>SalonService: Salon details
+        SalonService-->>UI: Display salon
+    and Load Bookings
+        UI->>BookingService: getSalonBookings()
+        BookingService->>DB: Query bookings
+        DB-->>BookingService: Booking list
+        BookingService-->>UI: Display stats
+    and Load Notifications
+        UI->>NotifService: getUnreadCount()
+        NotifService-->>UI: Unread count
+        UI->>UI: Display badge
+    end
+    
+    UI->>Owner: Dashboard ready
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+        <h3 id="seq-notification">3.4 Notification Flow</h3>
+        <div class="description">
+            <h4>Push Notification Delivery</h4>
+            <ul>
+                <li>Database triggers on new bookings/messages</li>
+                <li>Supabase Edge Function formats notification</li>
+                <li>Firebase Cloud Messaging delivers to device</li>
+                <li>In-app notification caching and badge updates</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+sequenceDiagram
+    participant Event
+    participant DB as Supabase DB
+    participant EdgeFunc as Edge Function
+    participant FCM as Firebase FCM
+    participant Device
+    participant App as Flutter App
+    participant NotifService
+    participant UI
+    
+    Event->>DB: New booking/message
+    DB->>EdgeFunc: Trigger webhook
+    
+    EdgeFunc->>EdgeFunc: Format notification
+    EdgeFunc->>DB: Get FCM token
+    DB-->>EdgeFunc: Token
+    
+    EdgeFunc->>FCM: Send notification
+    FCM->>Device: Push notification
+    
+    alt App in Foreground
+        Device->>App: Notification received
+        App->>NotifService: addNotification()
+        NotifService->>NotifService: Save to cache
+        NotifService->>UI: Update badge
+        App->>App: Show local notification
+    else App in Background
+        Device->>Device: Show system notification
+        Device->>App: User taps
+        App->>App: Navigate to screen
+    end
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+        <h3 id="seq-auth">3.5 Authentication Flow</h3>
+        <div class="description">
+            <h4>User Login Process</h4>
+            <ul>
+                <li>Email/password or Google Sign-In authentication</li>
+                <li>User profile retrieval from database</li>
+                <li>FCM token registration for notifications</li>
+                <li>Role-based navigation (Customer/Salon Owner)</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant UI as Login Screen
+    participant AuthService
+    participant Supabase
+    participant UserService
+    participant DB
+    participant FCM
+    participant Nav as Navigator
+    
+    User->>UI: Enter credentials
+    UI->>AuthService: signIn()
+    AuthService->>Supabase: Authenticate
+    
+    alt Valid Credentials
+        Supabase-->>AuthService: Auth token
+        AuthService-->>UI: Success
+        
+        UI->>UserService: getUserProfile()
+        UserService->>DB: Query user
+        DB-->>UserService: User data
+        
+        UI->>FCM: getToken()
+        FCM-->>UI: FCM token
+        UI->>UserService: updateFCMToken()
+        
+        UI->>UI: Check user role
+        
+        alt Customer
+            UI->>Nav: Navigate to Home
+        else Salon Owner
+            UI->>Nav: Navigate to Dashboard
+        end
+        
+    else Invalid Credentials
+        Supabase-->>AuthService: Error
+        AuthService-->>UI: Login failed
+        UI->>User: Show error
+    end
+            </div>
+        </div>
+
+        <!-- Architecture Diagrams -->
+        <div class="page-break"></div>
+        <h2 id="component">4. Component Architecture Diagram</h2>
+        <div class="description">
+            <h4>Application Layer Structure</h4>
+            <ul>
+                <li><strong>Presentation Layer:</strong> UI screens and reusable widgets</li>
+                <li><strong>Business Logic Layer:</strong> Controllers, providers, and view models</li>
+                <li><strong>Data Layer:</strong> Models and services</li>
+                <li><strong>External Services:</strong> Supabase, Firebase, Location APIs</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+graph TB
+    subgraph "Presentation Layer"
+        UI[UI Screens]
+        Widgets[Reusable Widgets]
+    end
+    
+    subgraph "Business Logic Layer"
+        Controllers[GetX Controllers]
+        Providers[State Providers]
+        ViewModels[View Models]
+    end
+    
+    subgraph "Data Layer"
+        Models[Data Models]
+        Services[Services]
+    end
+    
+    subgraph "External Services"
+        Supabase[Supabase Backend]
+        Firebase[Firebase FCM]
+        Maps[Location Services]
+    end
+    
+    UI --> Controllers
+    UI --> Providers
+    UI --> ViewModels
+    UI --> Widgets
+    
+    Controllers --> Services
+    Providers --> Services
+    ViewModels --> Services
+    
+    Services --> Models
+    Services --> Supabase
+    Services --> Firebase
+    Services --> Maps
+    
+    Supabase --> DB[(PostgreSQL)]
+    Supabase --> Storage[(Storage)]
+    Supabase --> Realtime[Realtime]
+    Supabase --> EdgeFunc[Edge Functions]
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+        <h2 id="deployment">5. Deployment Architecture</h2>
+        <div class="description">
+            <h4>System Infrastructure</h4>
+            <ul>
+                <li><strong>Client Apps:</strong> Android and iOS applications</li>
+                <li><strong>Supabase Cloud:</strong> Backend services (Auth, Database, Storage, Realtime)</li>
+                <li><strong>Firebase:</strong> Cloud Messaging for push notifications</li>
+                <li><strong>External APIs:</strong> OpenStreetMap and Geocoding services</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <div class="mermaid">
+graph LR
+    subgraph "Client Apps"
+        Android[Android App]
+        iOS[iOS App]
+    end
+    
+    subgraph "Supabase Cloud"
+        Auth[Supabase Auth]
+        DB[(PostgreSQL)]
+        Storage[Storage Bucket]
+        Realtime[Realtime Server]
+        EdgeFunc[Edge Functions]
+    end
+    
+    subgraph "Firebase"
+        FCM[Cloud Messaging]
+    end
+    
+    subgraph "External APIs"
+        Maps[OpenStreetMap]
+        Geocoding[Geocoding API]
+    end
+    
+    Android --> Auth
+    iOS --> Auth
+    Android --> DB
+    iOS --> DB
+    Android --> Storage
+    iOS --> Storage
+    Android --> Realtime
+    iOS --> Realtime
+    
+    DB --> EdgeFunc
+    EdgeFunc --> FCM
+    
+    FCM --> Android
+    FCM --> iOS
+    
+    Android --> Maps
+    iOS --> Maps
+    Android --> Geocoding
+    iOS --> Geocoding
+            </div>
+        </div>
+
+        <div style="margin-top: 60px; padding-top: 20px; border-top: 2px solid #6D214F;">
+            <p style="text-align: center; color: #666;">
+                <strong>Style On - Salon Booking Application</strong><br>
+                Technical Documentation | Generated: November 27, 2024<br>
+                All diagrams rendered using Mermaid.js
+            </p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#6D214F',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#8B3A62',
+                lineColor: '#6D214F',
+                secondaryColor: '#8B3A62',
+                tertiaryColor: '#f0f0f0'
+            }
+        });
+    </script>
+</body>
+</html>

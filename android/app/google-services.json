@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "207968892908",
+    "project_id": "style-on-4a75a",
+    "storage_bucket": "style-on-4a75a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207968892908:android:bf4c0d11c319732acdf2c9",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCg27WX0K9PSHggm4oOHFrlqNqQO3F3WNo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207968892908:android:ab07eda51ea312dacdf2c9",
+        "android_client_info": {
+          "package_name": "com.styleon.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCg27WX0K9PSHggm4oOHFrlqNqQO3F3WNo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

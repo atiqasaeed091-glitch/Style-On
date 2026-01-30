@@ -1,0 +1,1114 @@
+================================================================================
+                      STYLE ON - SALON BOOKING APPLICATION
+                        SOFTWARE DEPLOYMENT GUIDE
+================================================================================
+
+Chapter 6
+6. Software Deployment
+
+Installation / Deployment Process Description
+
+================================================================================
+SECTION A: LOCAL DEVELOPMENT SETUP
+================================================================================
+
+Step 1: Access the Project Repository
+================================================================================
+
+The Style On project is a Flutter-based salon booking application with dual-role 
+functionality (Customer & Salon Owner). The complete source code includes frontend 
+Flutter code, Supabase backend integration, Firebase services, and configuration files.
+
+Note: Replace the repository URL below with your actual Git repository URL
+(GitHub/GitLab/Bitbucket):
+
+Repository URL: [YOUR_REPOSITORY_URL]
+
+• Open the repository link in your web browser
+• You should see the project structure including:
+  - Flutter app code (lib/)
+  - Android native code (android/)
+  - Assets (images, fonts)
+  - Database migrations (database_migrations/)
+  - Configuration files (pubspec.yaml, etc.)
+
+
+Step 2: Clone the Repository
+================================================================================
+
+• To download the project on your local machine, clone the repository using Git.
+• Open a terminal or command prompt and run:
+
+    git clone [YOUR_REPOSITORY_URL]
+
+• After cloning, navigate into the project directory:
+
+    cd "myapp 2"
+
+Note: If your folder name has spaces, use quotes around the folder name.
+
+
+Step 3: Verify System Prerequisites
+================================================================================
+
+Before running the project, ensure the following software is installed on your system:
+
+Required Software:
+
+1. Flutter SDK (>= Version 3.9.0)
+   • Download from: https://flutter.dev/docs/get-started/install
+   • Verify installation: flutter --version
+
+2. Dart SDK (>= Version 3.9.0)
+   • Included with Flutter SDK
+   • Verify installation: dart --version
+
+3. Git (Latest Version)
+   • Download from: https://git-scm.com/downloads
+   • Verify installation: git --version
+
+4. Android Studio (for Android development)
+   • Download from: https://developer.android.com/studio
+   • Install Android SDK
+   • Install Android SDK Command-line Tools
+   • Accept Android licenses: flutter doctor --android-licenses
+
+5. Xcode (for iOS development - macOS only)
+   • Download from Mac App Store
+   • Install Xcode Command Line Tools: xcode-select --install
+   • Open Xcode and accept license agreement
+
+6. VS Code or Android Studio (Recommended IDEs)
+   • VS Code: https://code.visualstudio.com/
+   • Install Flutter and Dart extensions
+
+7. CocoaPods (for iOS - macOS only)
+   • Install: sudo gem install cocoapods
+   • Verify installation: pod --version
+
+8. Java Development Kit (JDK 11)
+   • Required for Android development
+   • Download from: https://www.oracle.com/java/technologies/downloads/
+
+Verify Flutter Installation:
+Run the following command to check if all dependencies are installed correctly:
+
+    flutter doctor
+
+This command will show you what's missing and needs to be installed.
+
+
+Step 4: Install Flutter Dependencies
+================================================================================
+
+Style On uses Flutter packages managed through pub.dev. Install all project 
+dependencies by running:
+
+    flutter pub get
+
+This command installs all dependencies defined in pubspec.yaml, including:
+
+Core Dependencies:
+• get: ^4.7.2 - State management
+• supabase_flutter: ^2.9.1 - Backend & authentication
+• firebase_core: ^3.8.1 - Firebase integration
+• firebase_messaging: ^15.1.5 - Push notifications
+• google_sign_in: ^6.2.1 - Google authentication
+
+UI/UX Libraries:
+• google_fonts: ^6.3.2 - Custom fonts
+• font_awesome_flutter: ^10.12.0 - Icons
+• curved_navigation_bar: ^1.0.6 - Navigation
+• smooth_page_indicator: ^1.2.1 - Page indicators
+• animated_splash_screen: ^1.3.0 - Splash screen
+• page_transition: ^2.1.0 - Page transitions
+
+Location & Maps:
+• geolocator: ^12.0.0 - GPS location
+• geocoding: ^4.0.0 - Address geocoding
+• flutter_map: ^6.1.0 - Map display
+• latlong2: ^0.9.0 - Latitude/longitude handling
+• flutter_polyline_points: ^2.1.0 - Route polylines
+
+Media & Files:
+• image_picker: ^1.1.2 - Image selection
+• flutter_image_compress: ^2.3.0 - Image compression
+• camera: ^0.11.3 - Camera access
+• path_provider: ^2.1.5 - File system paths
+
+Utilities:
+• intl: ^0.20.2 - Internationalization
+• uuid: ^4.0.0 - Unique ID generation
+• get_storage: ^2.1.1 - Local storage
+• crypto: ^3.0.3 - Cryptographic functions
+• http: ^1.1.0 - HTTP requests
+• connectivity_plus: ^6.1.2 - Network connectivity
+• permission_handler: ^11.3.1 - Permissions
+• flutter_local_notifications: ^17.0.0 - Local notifications
+
+
+Step 5: Configure Environment Variables
+================================================================================
+
+The app requires several API keys and configuration values. Follow these steps:
+
+A. Supabase Configuration
+   File: lib/main.dart (lines 27-29)
+   
+   Current configuration:
+   • URL: https://qdsmsowxrbuclaekebna.supabase.co
+   • Anon Key: [Already configured in code]
+   
+   Note: These are already set in the code. If you need to change them:
+   1. Create a new Supabase project at: https://supabase.com
+   2. Copy your project URL and anon key
+   3. Update the values in lib/main.dart
+
+B. Firebase Configuration
+   
+   For Android:
+   • File: android/app/google-services.json
+   • Generate from: https://console.firebase.google.com/
+   • Steps:
+     1. Create Firebase project
+     2. Add Android app with package name: com.example.myapp
+     3. Download google-services.json
+     4. Place in android/app/ directory
+
+   For iOS (if deploying to iOS):
+   • File: ios/Runner/GoogleService-Info.plist
+   • Generate from same Firebase project
+   • Add iOS app with bundle ID
+   • Download GoogleService-Info.plist
+   • Place in ios/Runner/ directory
+
+C. Google Sign-In Configuration
+   • Already configured in Firebase console
+   • SHA-1 fingerprint required for Android
+   • Get SHA-1: cd android && ./gradlew signingReport
+
+D. Gemini AI Configuration (for Hair Style Feature)
+   File: lib/config/app_config.dart
+   
+   Current API Key: AIzaSyDMoofRXpwy723XcrM7bBi_cCHaoJUrAP0
+   
+   To generate your own key:
+   1. Visit: https://aistudio.google.com/app/apikey
+   2. Sign in with Google account
+   3. Click "Create API Key"
+   4. Copy the key
+   5. Replace the value in lib/config/app_config.dart:
+      static const String geminiApiKey = 'YOUR_NEW_API_KEY';
+
+E. Application ID and Package Name
+   • Android Package: com.example.myapp
+   • Location: android/app/build.gradle.kts (line 26)
+   • Change this before Play Store deployment
+
+
+Step 6: Configure Database
+================================================================================
+
+Style On uses Supabase as its backend database (PostgreSQL).
+
+A. Database Setup:
+   1. Access your Supabase project dashboard
+   2. Navigate to SQL Editor
+   3. Run the schema file: database_schema.sql
+      • This creates all tables: users, salons, bookings, messages, etc.
+   4. Run migration files from database_migrations/ folder in order:
+      • enable_rls.sql - Enable row-level security
+      • add_fcm_support.sql - Firebase messaging support
+      • create_favorites_table.sql - Favorites feature
+      • add_service_image_column.sql - Service images
+      • add_package_duration_and_image.sql - Package enhancements
+      • booking_notification_trigger.sql - Notification triggers
+      • And other migration files as needed
+
+B. Storage Buckets:
+   Create the following storage buckets in Supabase:
+   • salon-images - For salon profile and cover photos
+   • service-images - For service photos
+   • profile-images - For user profile pictures
+   
+   Run: STORAGE_BUCKET_SETUP.sql
+
+C. Row Level Security (RLS):
+   • Already configured in migration files
+   • Ensures users can only access their own data
+   • Salon owners can access their salon data
+
+D. Edge Functions (Optional):
+   • For FCM notifications via Supabase
+   • Deploy from supabase/functions/ directory
+
+
+Step 7: Configure Android Build
+================================================================================
+
+A. Update Application ID:
+   File: android/app/build.gradle.kts
+   
+   Change from:
+       applicationId = "com.example.myapp"
+   
+   To your unique package name:
+       applicationId = "com.yourcompany.styleon"
+
+B. Update App Name:
+   File: android/app/src/main/AndroidManifest.xml
+   
+   Update android:label to your app name
+
+C. Update Permissions:
+   Already configured in AndroidManifest.xml:
+   • INTERNET - Network access
+   • ACCESS_FINE_LOCATION - GPS location
+   • ACCESS_COARSE_LOCATION - Approximate location
+   • CAMERA - Camera access
+   • READ_EXTERNAL_STORAGE - Read images
+   • WRITE_EXTERNAL_STORAGE - Save images
+
+D. Minimum SDK Configuration:
+   • minSdk: 26 (Android 8.0 Oreo)
+   • targetSdk: 35 (Android 15)
+   • compileSdk: 36 (Android 16)
+
+
+Step 8: Run the Application
+================================================================================
+
+A. Check for Connected Devices:
+   
+   flutter devices
+
+   This will show available devices (emulators, simulators, or physical devices)
+
+B. Start an Emulator (if needed):
+   
+   Android:
+   • Open Android Studio
+   • Tools → Device Manager
+   • Create or start an Android Virtual Device (AVD)
+
+   iOS (macOS only):
+   • Open Simulator app
+   • Or run: open -a Simulator
+
+C. Run the App:
+   
+   For development:
+       flutter run
+
+   For specific device:
+       flutter run -d <device-id>
+
+   For debug mode with detailed logs:
+       flutter run --debug
+
+   For release mode testing:
+       flutter run --release
+
+D. Hot Reload During Development:
+   • Press 'r' in terminal for hot reload
+   • Press 'R' for hot restart
+   • Press 'q' to quit
+
+The app will launch and display the splash screen, followed by the login screen.
+
+
+Step 9: Test the Application
+================================================================================
+
+A. Test Authentication:
+   • Sign up with phone number
+   • Verify OTP (check terminal for OTP in development)
+   • Test Google Sign-In
+   • Test forgot password flow
+
+B. Test Customer Features:
+   • Browse salons (location permission required)
+   • View salon details
+   • Add services to cart
+   • Create a booking
+   • Send messages to salon
+   • Try hair style feature (upload photos)
+   • View notifications
+
+C. Test Salon Owner Features:
+   • Switch to salon owner role
+   • Complete salon setup
+   • Add services and packages
+   • View received bookings
+   • Reply to customer messages
+   • View dashboard statistics
+
+D. Test Notifications:
+   • Create a booking (should trigger FCM notification)
+   • Send a message (should show notification badge)
+   • Check notification center
+
+E. Test Location Features:
+   • Allow location permissions
+   • Verify GPS location detection
+   • Check nearby salons list
+   • Test distance calculations
+
+
+================================================================================
+SECTION B: PLAY STORE DEPLOYMENT
+================================================================================
+
+Step 10: Prepare for Play Store Release
+================================================================================
+
+A. Update Application ID:
+   File: android/app/build.gradle.kts
+   
+   Change to your unique package name:
+       applicationId = "com.yourcompany.styleon"
+
+B. Update App Name and Version:
+   File: pubspec.yaml
+   
+   Update version number:
+       version: 1.0.0+1
+   
+   Format: MAJOR.MINOR.PATCH+BUILD_NUMBER
+   • 1.0.0 = Version name (shown to users)
+   • +1 = Version code (internal, must increment for each release)
+
+C. Update App Icons:
+   • Use Flutter Launcher Icons or manually update:
+   • Android: android/app/src/main/res/mipmap-*/ directories
+   • Already configured with custom icons in assets/mipmap-*/ folders
+
+D. Update App Name in Android:
+   File: android/app/src/main/AndroidManifest.xml
+   
+   Update:
+       android:label="Style On"
+
+
+Step 11: Generate Signing Key
+================================================================================
+
+To publish on Play Store, you need to sign your app with a release key.
+
+A. Generate Upload Keystore:
+   Run in terminal:
+   
+       keytool -genkey -v -keystore ~/upload-keystore.jks \
+       -keyalg RSA -keysize 2048 -validity 10000 \
+       -alias upload -storetype JKS
+
+   You'll be prompted for:
+   • Password (remember this!)
+   • Name, organization details
+   • Confirmation
+
+   Note: Save this keystore file securely. Losing it means you cannot update your app.
+
+B. Store Key Information Securely:
+   Location: ~/upload-keystore.jks
+   Password: [Your chosen password]
+   Alias: upload
+
+C. Configure key.properties:
+   File: android/key.properties
+   
+   Update with your release key information:
+   
+       storePassword=your_store_password
+       keyPassword=your_key_password
+       keyAlias=upload
+       storeFile=/Users/yourusername/upload-keystore.jks
+
+   Replace current debug key configuration:
+       storeFile=/Users/talalrafiq/.android/debug_new.keystore
+   
+   With your release key path.
+
+D. Update build.gradle.kts for Release Signing:
+   File: android/app/build.gradle.kts
+   
+   The signing configuration is already set up. Ensure it references key.properties:
+   
+   buildTypes {
+       release {
+           signingConfig = signingConfigs.getByName("release")
+       }
+   }
+
+   Note: Current configuration uses debug signing. Update to use release signing.
+
+
+Step 12: Configure Release Build Settings
+================================================================================
+
+A. Enable Proguard/R8 (Code Shrinking):
+   File: android/app/build.gradle.kts
+   
+   Add to release buildType:
+   
+       release {
+           minifyEnabled = true
+           shrinkResources = true
+           signingConfig = signingConfigs.getByName("release")
+       }
+
+B. Optimize App Size:
+   • Enable Android App Bundle (AAB) format
+   • Remove unused resources
+   • Compress images
+
+C. Set Release URLs:
+   • Update Supabase URL if using production instance
+   • Update API endpoints if different from development
+   • Verify all API keys are production keys
+
+D. Disable Debug Logging:
+   • Remove or comment out print() statements
+   • Use production logging solution if needed
+
+
+Step 13: Build Release APK/AAB
+================================================================================
+
+Google Play Store requires Android App Bundle (AAB) format for new apps.
+
+A. Build App Bundle (Recommended):
+   
+       flutter build appbundle --release
+
+   Output location:
+       build/app/outputs/bundle/release/app-release.aab
+
+   File size: Approximately 40-60 MB (optimized by Play Store)
+
+B. Build APK (For testing or alternative stores):
+   
+       flutter build apk --release
+
+   Output location:
+       build/app/outputs/flutter-apk/app-release.apk
+
+C. Build Split APKs (Multiple APKs for different architectures):
+   
+       flutter build apk --split-per-abi --release
+
+   Generates separate APKs for:
+   • arm64-v8a (64-bit ARM)
+   • armeabi-v7a (32-bit ARM)
+   • x86_64 (64-bit Intel)
+
+   Smaller individual file sizes.
+
+D. Verify Build Success:
+   Check terminal output for "Built build/app/outputs/..."
+   Verify file exists in specified location
+
+
+Step 14: Test Release Build
+================================================================================
+
+Before uploading to Play Store, test the release build thoroughly.
+
+A. Install Release APK on Device:
+   
+       flutter install
+
+   Or manually:
+       adb install build/app/outputs/flutter-apk/app-release.apk
+
+B. Test All Features:
+   • Test on multiple devices (different Android versions)
+   • Verify all permissions work
+   • Test location, camera, storage permissions
+   • Verify Google Sign-In works
+   • Test Firebase notifications
+   • Check Supabase connectivity
+   • Test payment flows
+   • Verify image uploads
+   • Test chat functionality
+   • Verify booking flows
+
+C. Performance Testing:
+   • Check app startup time
+   • Monitor memory usage
+   • Test on low-end devices
+   • Verify smooth scrolling
+   • Check image loading performance
+
+D. Check for Crashes:
+   • Use Firebase Crashlytics (optional but recommended)
+   • Test edge cases
+   • Test with poor network connectivity
+   • Test offline functionality
+
+
+Step 15: Create Google Play Console Account
+================================================================================
+
+A. Sign Up for Google Play Console:
+   1. Go to: https://play.google.com/console
+   2. Sign in with Google account
+   3. Pay one-time registration fee: $25 USD
+   4. Complete account setup
+   5. Accept Developer Distribution Agreement
+
+B. Complete Account Information:
+   • Developer name (public)
+   • Email address
+   • Website URL (optional but recommended)
+   • Phone number
+   • Physical address
+
+C. Set Up Payment Profile:
+   • If you plan to charge for app or in-app purchases
+   • Set up Google Play merchant account
+   • Provide tax information
+
+D. Verify Identity:
+   • Google may require identity verification
+   • Provide required documents
+   • Wait for approval (can take a few days)
+
+
+Step 16: Create App in Play Console
+================================================================================
+
+A. Create New App:
+   1. Click "Create app" in Play Console
+   2. Fill in details:
+      • App name: "Style On"
+      • Default language: English (United States)
+      • App or game: App
+      • Free or paid: Free (or Paid if charging)
+   3. Accept declarations
+   4. Click "Create app"
+
+B. Set Up Store Listing:
+   Navigate to: Store presence → Main store listing
+
+   Required fields:
+   • App name: Style On
+   • Short description (80 characters):
+     "Book salon appointments, try hairstyles with AI, chat with salons"
+   
+   • Full description (4000 characters max):
+     Write detailed description including:
+     - Main features
+     - Customer features (booking, chat, location-based search)
+     - Salon owner features (dashboard, booking management)
+     - AI hair try-on feature
+     - Benefits and use cases
+   
+   • App icon: 512x512 PNG (32-bit with transparency)
+   • Feature graphic: 1024x500 PNG or JPG
+   • Phone screenshots: Minimum 2, maximum 8 (16:9 or 9:16 aspect ratio)
+   • 7-inch tablet screenshots: Optional but recommended
+   • 10-inch tablet screenshots: Optional
+   • App category: Lifestyle or Beauty
+   • Tags: beauty, salon, booking, appointment, hairstyle
+   • Contact email: Your support email
+   • Privacy policy URL: Required (create privacy policy page)
+
+C. Upload Screenshots:
+   Take screenshots from app:
+   • Home screen with salon list
+   • Salon details screen
+   • Booking flow
+   • Chat screen
+   • Hair try-on feature
+   • Dashboard (salon owner view)
+   • Profile screen
+   
+   Use Android Studio or device screenshot tools
+   Recommended size: 1080x1920 or higher
+
+D. Create App Icon and Graphics:
+   Tools:
+   • Use Figma, Canva, or Adobe Illustrator
+   • Ensure high quality and follows Material Design guidelines
+   • App icon should be recognizable at small sizes
+
+
+Step 17: Configure App Content
+================================================================================
+
+A. Privacy Policy:
+   • Required for all apps
+   • Must be hosted on secure URL (HTTPS)
+   • Include:
+     - Data collection practices
+     - How user data is used
+     - Third-party services (Supabase, Firebase, Google)
+     - Location data usage
+     - Camera and storage permissions
+     - User rights and data deletion
+   • Add URL in Play Console
+
+B. App Access:
+   • Provide demo account credentials if app requires login
+   • Create test account: test@styleon.com / TestPassword123
+   • Document how to test salon owner features
+
+C. Ads Declaration:
+   • Select if app contains ads
+   • Style On: No ads (unless you added them)
+
+D. Target Audience and Content:
+   • Target age group: 18+ (beauty services)
+   • Content rating questionnaire:
+     - Complete IARC questionnaire
+     - Answer questions about app content
+     - Get rating (likely Everyone or Teen)
+
+E. Data Safety:
+   Important section - declare what data you collect:
+   
+   Data collected:
+   • Personal info: Name, Email, Phone number
+   • Location: Precise location (GPS)
+   • Photos: Camera and gallery access
+   • Messages: Chat messages
+   
+   Data usage:
+   • App functionality
+   • Account management
+   • Service delivery
+   
+   Data sharing:
+   • With Supabase (backend)
+   • With Firebase (notifications)
+   • With Google (authentication)
+   
+   Security practices:
+   • Data encrypted in transit (HTTPS/TLS)
+   • Data encrypted at rest (Supabase)
+   • Users can request data deletion
+
+F. App Category:
+   • Primary: Lifestyle or Beauty
+   • Tags: salon, beauty, booking, appointment
+
+
+Step 18: Set Up Pricing and Distribution
+================================================================================
+
+A. Countries:
+   Select where app will be available:
+   • Available in: All countries (or select specific)
+   • Or exclude certain countries
+
+B. Pricing:
+   • Free (recommended for salon booking app)
+   • Or set price per country
+
+C. Device Categories:
+   • Phone: Yes
+   • Tablet: Yes
+   • Wear OS: No
+   • Android TV: No
+   • Android Auto: No
+
+D. User Programs:
+   • Google Play for Education: No
+   • Google Play Instant: Optional
+
+E. Content Guidelines:
+   • Confirm app follows Play policies
+   • No harmful content
+   • No inappropriate content for age rating
+
+
+Step 19: Upload App Bundle
+================================================================================
+
+A. Navigate to Release Section:
+   Production → Create new release
+
+B. Upload App Bundle:
+   • Click "Upload"
+   • Select: build/app/outputs/bundle/release/app-release.aab
+   • Wait for upload and processing
+   • Google Play will optimize for different devices
+
+C. Release Name:
+   • Version: 1.0.0 (matches pubspec.yaml)
+   • Release notes:
+     "Initial release of Style On - Your personal salon booking assistant"
+
+D. Add Release Notes:
+   Write what's new (English and other languages):
+   
+   "🎉 Welcome to Style On!
+   
+   Features:
+   • Book salon appointments easily
+   • Try hairstyles with AI before booking
+   • Chat directly with salons
+   • Find nearby salons with GPS
+   • Manage bookings and favorites
+   • For salon owners: Manage your business and bookings
+   
+   We're excited to help you look your best!"
+
+E. Review Release:
+   • Check all information is correct
+   • Review app bundle details
+   • Verify supported devices
+   • Check APK size and configurations
+
+F. Start Rollout:
+   Options:
+   • Internal testing (for team testing)
+   • Closed testing (limited users with opt-in link)
+   • Open testing (public beta)
+   • Production (full release)
+   
+   For first release, consider starting with:
+   1. Internal testing → test with team
+   2. Closed testing → test with small user group
+   3. Production → full public release
+
+
+Step 20: Testing Tracks
+================================================================================
+
+Before production release, use testing tracks:
+
+A. Internal Testing:
+   • Up to 100 testers
+   • Share link with team
+   • No review required
+   • Instant updates
+   • Test thoroughly before wider release
+
+B. Closed Testing:
+   • Create test group
+   • Share opt-in link
+   • Get feedback from real users
+   • Still no review required
+   • Iterate and improve
+
+C. Open Testing:
+   • Public beta
+   • Anyone can join
+   • Visible in Play Store with "Early Access" badge
+   • Get feedback before full launch
+   • Goes through review process
+
+D. Production:
+   • Full public release
+   • Requires review (can take 1-7 days)
+   • Gradual rollout option (release to % of users first)
+
+
+Step 21: App Review Process
+================================================================================
+
+A. Submit for Review:
+   • Click "Send X releases for review"
+   • Google Play will review your app
+   • Review time: Usually 1-7 days (sometimes faster)
+   
+B. Review Checks:
+   Google verifies:
+   • Compliance with Play Store policies
+   • Content rating accuracy
+   • Privacy policy adequacy
+   • Functionality and quality
+   • Permissions usage justification
+   • Security and malware scan
+
+C. Possible Outcomes:
+   • Approved: App goes live automatically (or as per rollout settings)
+   • Rejected: You'll receive reasons and must fix issues
+   • Policy violation: Serious issues that need addressing
+
+D. Common Rejection Reasons:
+   • Missing or invalid privacy policy
+   • Excessive permissions without justification
+   • Misleading content or screenshots
+   • Crashes or major bugs
+   • Inappropriate content for rating
+   • Trademark or copyright issues
+
+E. If Rejected:
+   • Read rejection email carefully
+   • Fix all mentioned issues
+   • Upload new app bundle
+   • Resubmit for review
+
+
+Step 22: Post-Launch Monitoring
+================================================================================
+
+A. Monitor Play Console:
+   • User reviews and ratings
+   • Crash reports (Android vitals)
+   • ANR (App Not Responding) rate
+   • Install and uninstall statistics
+   • User engagement metrics
+
+B. Set Up Alerts:
+   • Crash rate alerts
+   • ANR rate alerts
+   • Email notifications for new reviews
+
+C. Respond to Reviews:
+   • Reply to user feedback
+   • Address concerns
+   • Thank users for positive reviews
+   • Resolve issues mentioned in negative reviews
+
+D. Track Performance:
+   • Downloads and installs
+   • Active users (DAU/MAU)
+   • Retention rates
+   • Geographic distribution
+   • Device breakdown
+
+E. Monitor Backend:
+   • Supabase database performance
+   • Firebase FCM delivery rates
+   • API response times
+   • Storage usage
+
+
+Step 23: Update and Maintenance
+================================================================================
+
+A. Regular Updates:
+   Increment version in pubspec.yaml:
+       version: 1.0.1+2  (bug fixes)
+       version: 1.1.0+3  (minor features)
+       version: 2.0.0+4  (major update)
+
+B. Build and Upload New Version:
+   
+       flutter clean
+       flutter pub get
+       flutter build appbundle --release
+
+   Upload new AAB to Play Console → Production → Create new release
+
+C. Write Release Notes:
+   Always include what's new:
+   • Bug fixes
+   • New features
+   • Performance improvements
+   • UI enhancements
+
+D. Testing Updates:
+   • Test on internal track first
+   • Then closed/open testing
+   • Finally production
+
+E. Staged Rollout:
+   • Release to 10% of users first
+   • Monitor crash reports
+   • Gradually increase to 100%
+   • Pause rollout if issues detected
+
+F. Emergency Updates:
+   • For critical bugs
+   • Priority review available (limited use)
+
+
+Step 24: Additional Considerations
+================================================================================
+
+A. App Store Optimization (ASO):
+   • Use relevant keywords in description
+   • High-quality screenshots
+   • Respond to reviews
+   • Encourage satisfied users to rate
+   • Localize for multiple languages
+
+B. Marketing:
+   • Create landing page/website
+   • Social media presence
+   • Google Ads campaigns
+   • Influencer partnerships
+   • Content marketing
+
+C. Analytics Integration (Recommended):
+   • Firebase Analytics (already integrated)
+   • Google Analytics
+   • Track user flows
+   • Monitor feature usage
+   • A/B testing
+
+D. Crash Reporting (Recommended):
+   • Firebase Crashlytics
+   • Track and fix crashes proactively
+   • Symbolicate crash reports
+
+E. Performance Monitoring:
+   • Firebase Performance Monitoring
+   • Track app startup time
+   • Network request performance
+   • Screen rendering performance
+
+F. User Support:
+   • Set up support email
+   • FAQ section in app or website
+   • In-app feedback mechanism
+   • Quick response to user queries
+
+
+================================================================================
+SECTION C: TECHNICAL SPECIFICATIONS
+================================================================================
+
+App Technical Details:
+================================================================================
+
+Application Name: Style On
+Package Name: com.example.myapp (Change before production)
+Version: 1.0.0+1
+Flutter SDK: 3.9.0+
+Dart SDK: 3.9.0+
+
+Android Configuration:
+• Min SDK: 26 (Android 8.0 Oreo)
+• Target SDK: 35 (Android 15)
+• Compile SDK: 36 (Android 16)
+• Build Tools: Latest
+• Gradle: 8.x
+
+Backend Services:
+• Database: Supabase (PostgreSQL)
+• Authentication: Supabase Auth + Google Sign-In
+• Storage: Supabase Storage
+• Push Notifications: Firebase Cloud Messaging (FCM)
+• Real-time: Supabase Realtime (WebSocket)
+
+Third-Party APIs:
+• Google Maps API (for location)
+• Gemini AI API (for hair style try-on)
+• OpenStreetMap (for map display)
+
+Key Features:
+• Dual-role system (Customer & Salon Owner)
+• Phone OTP and Google authentication
+• GPS-based salon discovery
+• Real-time chat messaging
+• Booking management
+• AI-powered hair try-on
+• Push notifications
+• Image upload and compression
+• Location-based services
+• Payment integration ready
+
+
+System Requirements:
+================================================================================
+
+Development Machine:
+• OS: Windows 10+, macOS 10.14+, or Linux
+• RAM: 8 GB minimum, 16 GB recommended
+• Disk Space: 10 GB for development tools
+• Processor: Intel i5 or equivalent
+• Internet: Stable broadband connection
+
+Target Devices (Android):
+• Android Version: 8.0 (API 26) and above
+• RAM: 2 GB minimum
+• Storage: 100 MB free space
+• Network: WiFi or mobile data
+• GPS: Required for location features
+• Camera: Required for photo features
+
+
+File Structure Reference:
+================================================================================
+
+myapp-2/
+├── android/              # Android native code
+├── assets/              # Images, fonts, icons
+├── database_migrations/ # SQL migration files
+├── lib/                 # Flutter app code
+│   ├── main.dart       # App entry point
+│   ├── services/       # Backend services
+│   ├── models/         # Data models
+│   ├── controllers/    # State management
+│   ├── config/         # Configuration
+│   └── [feature]_screen/ # Feature screens
+├── supabase/           # Supabase functions
+├── pubspec.yaml        # Dependencies
+└── database_schema.sql # Database schema
+
+
+Important Files to Review Before Deployment:
+================================================================================
+
+1. lib/config/app_config.dart - API keys
+2. lib/main.dart - Supabase configuration
+3. android/app/build.gradle.kts - App ID and version
+4. android/key.properties - Signing configuration
+5. android/app/google-services.json - Firebase config
+6. pubspec.yaml - Version number
+7. database_schema.sql - Database structure
+8. android/app/src/main/AndroidManifest.xml - Permissions
+
+
+Security Checklist:
+================================================================================
+
+Before Production:
+☐ Change package name from com.example.myapp
+☐ Generate production signing key
+☐ Store keystore file securely (backup!)
+☐ Use production API keys (not development)
+☐ Enable Proguard/R8 code obfuscation
+☐ Remove all debug logging
+☐ Verify SSL/TLS for all network requests
+☐ Test all security permissions
+☐ Review and test RLS policies in Supabase
+☐ Implement proper error handling
+☐ Validate user inputs
+☐ Secure storage for sensitive data
+☐ Test authentication flows thoroughly
+
+
+Support and Resources:
+================================================================================
+
+Documentation:
+• Flutter: https://docs.flutter.dev/
+• Supabase: https://supabase.com/docs
+• Firebase: https://firebase.google.com/docs
+• Google Play Console: https://support.google.com/googleplay/android-developer
+
+Community:
+• Flutter Community: https://flutter.dev/community
+• Stack Overflow: https://stackoverflow.com/questions/tagged/flutter
+• Flutter Discord: https://discord.com/invite/flutter
+
+Tools:
+• Flutter DevTools: flutter pub global activate devtools
+• Dart Analyzer: dart analyze
+• Flutter Format: flutter format lib/
+
+Troubleshooting:
+• Check flutter doctor for environment issues
+• Clear cache: flutter clean && flutter pub get
+• Rebuild: flutter run --clean
+• Check logs: adb logcat (Android) or Console.app (iOS)
+
+
+================================================================================
+END OF DEPLOYMENT GUIDE
+================================================================================
+
+Last Updated: January 2026
+Document Version: 1.0
+App Version: 1.0.0
+
+For questions or support, contact: [YOUR_SUPPORT_EMAIL]
+
+================================================================================
